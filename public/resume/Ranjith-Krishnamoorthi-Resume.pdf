@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 5602 >> stream
+BT /F2 20 Tf 0.05 g 1 0 0 1 48 784 Tm (RANJITH KRISHNAMOORTHI) Tj ET
+BT /F1 9.6 Tf 0.3 g 1 0 0 1 48 767 Tm (Aspiring Software Development Engineer  |  Coimbatore, Tamil Nadu, India) Tj ET
+BT /F1 8.4 Tf 0.32 g 1 0 0 1 48 754 Tm (ranjithkrishnamoorthi@gmail.com  |  github.com/Ranjith9384  |  linkedin.com/in/ranjith-krishnamoorthi-541510335) Tj ET
+0.1 G 1.2 w 48 744 m 547 744 l S
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 720 Tm (SUMMARY) Tj ET
+0.25 G 0.8 w 48 715 m 547 715 l S
+BT /F1 9.2 Tf 0.22 g 1 0 0 1 48 701 Tm (Artificial Intelligence and Data Science undergraduate \(Class of 2028, CGPA 8.5\) focused on) Tj ET
+BT /F1 9.2 Tf 0.22 g 1 0 0 1 48 688.5 Tm (building strong software engineering foundations across Java, Data Structures and Algorithms,) Tj ET
+BT /F1 9.2 Tf 0.22 g 1 0 0 1 48 676 Tm (backend engineering, distributed systems, and applied machine learning. Driven by understanding) Tj ET
+BT /F1 9.2 Tf 0.22 g 1 0 0 1 48 663.5 Tm (how systems work, not simply making them work.) Tj ET
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 641 Tm (EDUCATION) Tj ET
+0.25 G 0.8 w 48 636 m 547 636 l S
+BT /F2 10 Tf 0.08 g 1 0 0 1 48 622 Tm (V.S.B. College of Engineering Technical Campus) Tj ET
+BT /F1 8.8 Tf 0.35 g 1 0 0 1 435 622 Tm (2024 - 2028 \(Expected\)) Tj ET
+BT /F1 9.2 Tf 0.25 g 1 0 0 1 48 609.5 Tm (B.Tech in Artificial Intelligence and Data Science  |  CGPA: 8.5 / 10  |  Coimbatore, India) Tj ET
+BT /F1 8.8 Tf 0.3 g 1 0 0 1 48 596.5 Tm (Relevant Coursework & Focus: Data Structures & Algorithms, Object-Oriented Programming, Operating) Tj ET
+BT /F1 8.8 Tf 0.3 g 1 0 0 1 48 584.5 Tm (Systems, Database Management Systems, Computer Networks, Machine Learning Fundamentals.) Tj ET
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 562.5 Tm (TECHNICAL FOUNDATIONS) Tj ET
+0.25 G 0.8 w 48 557.5 m 547 557.5 l S
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 543.5 Tm (- Programming: Java, Python, SQL) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 531.3 Tm (- Core CS: Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, DBMS,) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 519.0999999999999 Tm (  Computer Networks) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 506.8999999999999 Tm (- Software Engineering: Backend Development, REST APIs, Distributed Systems, PostgreSQL, Redis,) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 494.69999999999993 Tm (  Docker, Git & GitHub) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 482.49999999999994 Tm (- AI / Data: Machine Learning Fundamentals, Artificial Intelligence, Data Science) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 470.29999999999995 Tm (- DSA Focus Patterns: Arrays & Hashing, Two Pointers, Sliding Window, Binary Search, Prefix Sums) Tj ET
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 448.09999999999997 Tm (SELECTED PROJECTS) Tj ET
+0.25 G 0.8 w 48 443.09999999999997 m 547 443.09999999999997 l S
+BT /F2 9.8 Tf 0.08 g 1 0 0 1 48 429.09999999999997 Tm (MESHFLOW - Self-Healing Distributed Job Execution System) Tj ET
+BT /F1 8.4 Tf 0.38 g 1 0 0 1 48 417.09999999999997 Tm (Java Concurrency, Redis, PostgreSQL, REST APIs, Docker) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 405.09999999999997 Tm (- Distributed task execution system designed to detect worker failures, manage interrupted jobs,) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 392.9 Tm (  and redistribute workloads.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 380.7 Tm (- Models job scheduling and dependency management while pairing Redis coordination with) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 368.5 Tm (  PostgreSQL durable state tracking.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 356.3 Tm (- Explores heartbeat-based fault tolerance and failure recovery across concurrent worker nodes.) Tj ET
+BT /F2 9.8 Tf 0.08 g 1 0 0 1 48 339.1 Tm (CROPFLOW - Post-Harvest Loss Prediction & Storage Decision Support System) Tj ET
+BT /F1 8.4 Tf 0.38 g 1 0 0 1 48 327.1 Tm (Python, Streamlit, SQLite, Plotly, Open-Meteo API) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 315.1 Tm (- Decision-support application helping small-scale onion farmers evaluate selling, storage, and) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 302.90000000000003 Tm (  market trade-offs.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 290.70000000000005 Tm (- Integrates Open-Meteo weather signals with what-if scenario simulation, price/revenue) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 278.50000000000006 Tm (  analysis, and loss attribution.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 266.30000000000007 Tm (- Stores scenario snapshots in SQLite and visualizes comparisons through interactive Plotly) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 254.10000000000008 Tm (  dashboards.) Tj ET
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 231.9000000000001 Tm (ACHIEVEMENTS & DISCIPLINE) Tj ET
+0.25 G 0.8 w 48 226.9000000000001 m 547 226.9000000000001 l S
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 212.9000000000001 Tm (- 600 km World-Record Achievement in endurance roller skating.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 200.7000000000001 Tm (- Two Silver Medals - 2nd All India Championship \(2017-18\), roller skating.) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 188.5000000000001 Tm (- District-Level Championship achievements demonstrating consistency, resilience, and) Tj ET
+BT /F1 9.1 Tf 0.2 g 1 0 0 1 52 176.30000000000013 Tm (  discipline.) Tj ET
+BT /F2 9.5 Tf 0.1 g 1 0 0 1 48 154.10000000000014 Tm (NOTES) Tj ET
+0.25 G 0.8 w 48 149.10000000000014 m 547 149.10000000000014 l S
+BT /F1 8.2 Tf 0.42 g 1 0 0 1 48 135.10000000000014 Tm (Generated strictly from verified portfolio information. Replace this file or extend with verified) Tj ET
+BT /F1 8.2 Tf 0.42 g 1 0 0 1 48 124.10000000000014 Tm (certificate links, repository URLs, and LeetCode progress counts before submitting applications.) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+6050
+%%EOF
