@@ -2,11 +2,30 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock, Github, Info } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { projects, type ProjectData } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MeshFlowVisualizer } from "@/components/projects/MeshFlowVisualizer";
 import { CropFlowVisualizer } from "@/components/projects/CropFlowVisualizer";
+
+const PROJECT_VISUALS: Record<
+  ProjectData["id"],
+  { src: string; alt: string; eyebrow: string; caption: string }
+> = {
+  meshflow: {
+    src: "/media/meshflow-topology.jpg",
+    alt: "Distributed matte-black server cluster and interconnected optical compute nodes representing MeshFlow architecture",
+    eyebrow: "Distributed Topology // Fault-Tolerant Mesh",
+    caption: "Coordinator lease monitoring, Redis dispatch, and PostgreSQL state durability.",
+  },
+  cropflow: {
+    src: "/media/cropflow-agritech.jpg",
+    alt: "Harvested copper-gold onions stored inside dark matte-charcoal ventilated slats representing precision post-harvest storage for CropFlow",
+    eyebrow: "Post-Harvest Intelligence // Climate & Storage",
+    caption: "Open-Meteo weather telemetry paired with what-if spoilage and revenue modeling.",
+  },
+};
 
 type CaseTab = "architecture" | "features" | "challenges";
 
@@ -90,8 +109,45 @@ function ProjectShowcase({ project }: { project: ProjectData }) {
         </div>
       </div>
 
+      {/* Editorial Visual Plate */}
+      <div className="relative mt-10 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#06070a]">
+        <div className="relative aspect-[16/7] min-h-[210px] w-full sm:min-h-[260px] lg:aspect-[21/7]">
+          <Image
+            src={PROJECT_VISUALS[project.id].src}
+            alt={PROJECT_VISUALS[project.id].alt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1184px"
+            className="object-cover object-center transition-transform duration-1000 hover:scale-[1.02]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/30 to-[#050507]/20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050507]/80 via-transparent to-[#050507]/45"
+          />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-end sm:p-7">
+            <div>
+              <p
+                className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                style={{ color: project.accent }}
+              >
+                {PROJECT_VISUALS[project.id].eyebrow}
+              </p>
+              <p className="mt-1 max-w-xl text-xs text-[#d6dce5]/90 sm:text-sm">
+                {PROJECT_VISUALS[project.id].caption}
+              </p>
+            </div>
+            <span className="self-start rounded-full border border-white/15 bg-[#050507]/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#a1a1aa] backdrop-blur-sm sm:self-auto">
+              Interactive Simulation Below ↓
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Interactive Environment */}
-      <div className="mt-10">
+      <div className="mt-6">
         {project.id === "meshflow" ? (
           <MeshFlowVisualizer />
         ) : (

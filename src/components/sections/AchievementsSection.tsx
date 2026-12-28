@@ -1,10 +1,206 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, CheckCircle2, Clock, ExternalLink, ImagePlus } from "lucide-react";
+import { Award, CheckCircle2, Clock, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { achievements, certifications } from "@/data/achievements";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+
+function AchievementEmblem({ id }: { id: string }) {
+  if (id === "world-record") {
+    return (
+      <svg
+        viewBox="0 0 360 220"
+        aria-hidden="true"
+        className="h-full w-full"
+        fill="none"
+      >
+        <defs>
+          <radialGradient id="wrGlow" cx="50%" cy="52%" r="48%">
+            <stop offset="0%" stopColor="#c8a97e" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="url(#wrGlow)" />
+        {/* Concentric distance arc */}
+        <circle cx="180" cy="118" r="82" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 8" />
+        <path
+          d="M 104 148 A 82 82 0 1 1 256 148"
+          stroke="#c8a97e"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <circle cx="104" cy="148" r="3.5" fill="#d6dce5" />
+        <circle cx="256" cy="148" r="4" fill="#c8a97e" />
+        {/* Inner horizontal precision rail */}
+        <line x1="78" y1="118" x2="282" y2="118" stroke="rgba(255,255,255,0.07)" />
+        <text
+          x="180"
+          y="112"
+          textAnchor="middle"
+          fill="#f4f4f5"
+          fontSize="34"
+          fontWeight="600"
+          fontFamily="var(--font-space-grotesk), sans-serif"
+          letterSpacing="-1.5"
+        >
+          600 KM
+        </text>
+        <text
+          x="180"
+          y="136"
+          textAnchor="middle"
+          fill="#c8a97e"
+          fontSize="9"
+          fontFamily="monospace"
+          letterSpacing="3"
+        >
+          ENDURANCE RECORD
+        </text>
+        <text
+          x="180"
+          y="194"
+          textAnchor="middle"
+          fill="rgba(161,161,170,0.45)"
+          fontSize="8.5"
+          fontFamily="monospace"
+          letterSpacing="2"
+        >
+          AUTHENTIC PHOTO / CERT SLOT
+        </text>
+      </svg>
+    );
+  }
+
+  if (id === "national-silver") {
+    return (
+      <svg
+        viewBox="0 0 360 220"
+        aria-hidden="true"
+        className="h-full w-full"
+        fill="none"
+      >
+        <defs>
+          <radialGradient id="silGlow" cx="50%" cy="48%" r="48%">
+            <stop offset="0%" stopColor="#d6dce5" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="url(#silGlow)" />
+        {/* Dual medal ribbons */}
+        <path d="M 134 26 L 148 76 L 122 76 Z" fill="rgba(200,169,126,0.16)" stroke="rgba(200,169,126,0.45)" />
+        <path d="M 226 26 L 238 76 L 212 76 Z" fill="rgba(214,220,229,0.12)" stroke="rgba(214,220,229,0.35)" />
+        {/* Dual Silver Medallions */}
+        <circle cx="135" cy="116" r="40" fill="#0d1016" stroke="#d6dce5" strokeWidth="1.5" />
+        <circle cx="135" cy="116" r="32" stroke="rgba(214,220,229,0.32)" strokeDasharray="2 4" />
+        <text
+          x="135"
+          y="121"
+          textAnchor="middle"
+          fill="#f4f4f5"
+          fontSize="16"
+          fontWeight="600"
+          fontFamily="var(--font-space-grotesk), sans-serif"
+        >
+          02
+        </text>
+
+        <circle cx="225" cy="116" r="40" fill="#0d1016" stroke="#d6dce5" strokeWidth="1.5" />
+        <circle cx="225" cy="116" r="32" stroke="rgba(200,169,126,0.4)" strokeDasharray="2 4" />
+        <text
+          x="225"
+          y="121"
+          textAnchor="middle"
+          fill="#f4f4f5"
+          fontSize="16"
+          fontWeight="600"
+          fontFamily="var(--font-space-grotesk), sans-serif"
+        >
+          02
+        </text>
+        <text
+          x="180"
+          y="174"
+          textAnchor="middle"
+          fill="#d6dce5"
+          fontSize="9"
+          fontFamily="monospace"
+          letterSpacing="2.8"
+        >
+          2× SILVER · 2017–18
+        </text>
+        <text
+          x="180"
+          y="194"
+          textAnchor="middle"
+          fill="rgba(161,161,170,0.45)"
+          fontSize="8.5"
+          fontFamily="monospace"
+          letterSpacing="2"
+        >
+          AUTHENTIC PHOTO / CERT SLOT
+        </text>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 360 220"
+      aria-hidden="true"
+      className="h-full w-full"
+      fill="none"
+    >
+      <defs>
+        <radialGradient id="distGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#5b8def" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="360" height="220" fill="url(#distGlow)" />
+      {/* Precision track oval lanes */}
+      <rect x="64" y="54" width="232" height="108" rx="54" stroke="rgba(255,255,255,0.1)" />
+      <rect x="80" y="68" width="200" height="80" rx="40" stroke="rgba(91,141,239,0.45)" />
+      <rect x="96" y="82" width="168" height="52" rx="26" stroke="rgba(200,169,126,0.4)" strokeDasharray="4 6" />
+      <circle cx="180" cy="68" r="3" fill="#5b8def" />
+      <circle cx="244" cy="148" r="3" fill="#c8a97e" />
+      <text
+        x="180"
+        y="112"
+        textAnchor="middle"
+        fill="#f4f4f5"
+        fontSize="16"
+        fontWeight="500"
+        fontFamily="var(--font-space-grotesk), sans-serif"
+        letterSpacing="3"
+      >
+        DISTRICT
+      </text>
+      <text
+        x="180"
+        y="128"
+        textAnchor="middle"
+        fill="#8fb2f3"
+        fontSize="8.5"
+        fontFamily="monospace"
+        letterSpacing="2.4"
+      >
+        CHAMPIONSHIP CIRCUIT
+      </text>
+      <text
+        x="180"
+        y="194"
+        textAnchor="middle"
+        fill="rgba(161,161,170,0.45)"
+        fontSize="8.5"
+        fontFamily="monospace"
+        letterSpacing="2"
+      >
+        AUTHENTIC PHOTO / CERT SLOT
+      </text>
+    </svg>
+  );
+}
 
 export function AchievementsSection() {
   const verifiedCerts = certifications.filter((c) => c.verified);
@@ -41,27 +237,20 @@ export function AchievementsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: idx * 0.08, duration: 0.7 }}
-              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0c10]"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0c10] transition-colors hover:border-white/[0.18]"
             >
-              {/* Media / Certificate Slot */}
+              {/* Authentic Media or Bespoke Geometric Milestone Emblem */}
               <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-white/[0.07] bg-[#06070a]">
                 {item.imagePath ? (
                   <Image
                     src={item.imagePath}
                     alt={`${item.title} photograph or certificate`}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-2 px-6 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-white/15 text-[#686c75]">
-                      <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-[10px] leading-relaxed text-[#686c75]">
-                      {item.mediaPlaceholderLabel}
-                    </span>
-                  </div>
+                  <AchievementEmblem id={item.id} />
                 )}
                 <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#c8a97e] backdrop-blur-sm">
                   {item.index}

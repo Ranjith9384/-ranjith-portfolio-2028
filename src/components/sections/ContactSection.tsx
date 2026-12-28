@@ -33,11 +33,21 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.08] bg-[#050507]"
     >
-      {/* Subtle bottom horizon light */}
+      {/* Subtle bottom horizon light + architectural arc */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-[-180px] left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[#c8a97e]/[0.07] blur-[130px]"
       />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 320"
+        className="pointer-events-none absolute right-[-120px] top-[-40px] hidden h-[360px] w-[900px] opacity-35 lg:block"
+        fill="none"
+      >
+        <circle cx="880" cy="40" r="260" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 10" />
+        <circle cx="880" cy="40" r="190" stroke="rgba(200,169,126,0.22)" />
+        <circle cx="690" cy="40" r="3" fill="#c8a97e" />
+      </svg>
 
       <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pt-32 lg:px-12">
         <motion.div

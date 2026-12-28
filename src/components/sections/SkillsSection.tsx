@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { Layers, Network } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   skillDomains,
@@ -302,8 +303,15 @@ export function SkillsSection() {
             </div>
           </div>
 
-          {/* Selected Node Inspector */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0a0b0f] p-6 sm:p-7 lg:col-span-4">
+          {/* Selected Node Inspector with Architectural Radar Visual */}
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b0f] p-6 sm:p-7 lg:col-span-4">
+            {/* Subtle radial atmospheric accent matching active domain */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-20 blur-[70px] transition-colors duration-500"
+              style={{ backgroundColor: selectedDomain.accent }}
+            />
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedNode.id}
@@ -311,6 +319,7 @@ export function SkillsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28 }}
+                className="relative z-10"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
@@ -323,7 +332,7 @@ export function SkillsSection() {
                     />
                     {selectedDomain.title}
                   </span>
-                  <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#a1a1aa]">
+                  <span className="rounded-full border border-white/10 bg-[#050507]/60 px-2.5 py-0.5 font-mono text-[10px] text-[#a1a1aa]">
                     {selectedNode.stage}
                   </span>
                 </div>
@@ -336,8 +345,107 @@ export function SkillsSection() {
                   {selectedNode.focus}
                 </p>
 
-                <div className="mt-7 border-t border-white/[0.08] pt-5">
-                  <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#686c75]">
+                {/* Interactive Local Sub-Topology Visual */}
+                <div className="mt-6 rounded-xl border border-white/[0.07] bg-[#050609]/85 p-3">
+                  <div className="mb-1 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#686c75]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Network className="h-3 w-3" aria-hidden="true" />
+                      Local Dependency Ring
+                    </span>
+                    <span style={{ color: selectedDomain.accent }}>
+                      {selectedNode.connections.length} links
+                    </span>
+                  </div>
+                  <svg
+                    viewBox="0 0 260 156"
+                    className="h-auto w-full"
+                    aria-hidden="true"
+                  >
+                    {/* Concentric precision radar rings */}
+                    <circle
+                      cx="130"
+                      cy="78"
+                      r="58"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.06)"
+                      strokeDasharray="2 6"
+                    />
+                    <circle
+                      cx="130"
+                      cy="78"
+                      r="34"
+                      fill="none"
+                      stroke={selectedDomain.accent}
+                      strokeOpacity="0.18"
+                    />
+                    {/* Spokes + neighbor nodes */}
+                    {selectedNode.connections.map((connId, i) => {
+                      const target = nodeMap.get(connId);
+                      if (!target) return null;
+                      const targetDomain = skillDomains.find(
+                        (d) => d.id === target.domain
+                      )!;
+                      const angle =
+                        (i / Math.max(selectedNode.connections.length, 1)) *
+                          Math.PI *
+                          2 -
+                        Math.PI / 2;
+                      const tx = 130 + Math.cos(angle) * 58;
+                      const ty = 78 + Math.sin(angle) * 52;
+                      return (
+                        <g key={connId}>
+                          <line
+                            x1="130"
+                            y1="78"
+                            x2={tx}
+                            y2={ty}
+                            stroke={targetDomain.accent}
+                            strokeOpacity="0.45"
+                            strokeWidth="1"
+                          />
+                          <circle
+                            cx={tx}
+                            cy={ty}
+                            r="5"
+                            fill="#0c0e13"
+                            stroke={targetDomain.accent}
+                            strokeWidth="1.4"
+                          />
+                          <text
+                            x={tx}
+                            y={ty + (ty < 78 ? -10 : 14)}
+                            textAnchor="middle"
+                            fill="#cbd5e1"
+                            fontSize="8.5"
+                            fontFamily="monospace"
+                          >
+                            {target.shortLabel}
+                          </text>
+                        </g>
+                      );
+                    })}
+                    {/* Center focused node */}
+                    <circle
+                      cx="130"
+                      cy="78"
+                      r="14"
+                      fill={selectedDomain.accent}
+                      fillOpacity="0.16"
+                      stroke={selectedDomain.accent}
+                      strokeWidth="1.3"
+                    />
+                    <circle
+                      cx="130"
+                      cy="78"
+                      r="4.5"
+                      fill={selectedDomain.accent}
+                    />
+                  </svg>
+                </div>
+
+                <div className="mt-5 border-t border-white/[0.08] pt-4">
+                  <p className="mb-2.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#686c75]">
+                    <Layers className="h-3 w-3" aria-hidden="true" />
                     Connected Concepts
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -360,7 +468,7 @@ export function SkillsSection() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-8 border-t border-white/[0.06] pt-4 font-mono text-[10px] leading-relaxed text-[#686c75]">
+            <div className="relative z-10 mt-6 border-t border-white/[0.06] pt-4 font-mono text-[10px] leading-relaxed text-[#686c75]">
               Stage labels reflect current academic &amp; project focus honestly —
               no inflated scores or synthetic rankings.
             </div>

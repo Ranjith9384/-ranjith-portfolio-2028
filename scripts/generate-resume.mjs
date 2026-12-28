@@ -79,7 +79,7 @@ y -= 17;
 text("Aspiring Software Development Engineer  |  Coimbatore, Tamil Nadu, India", 9.6, "F1", left, 0.3);
 y -= 13;
 text(
-  "ranjithkrishnamoorthi@gmail.com  |  github.com/Ranjith9384  |  linkedin.com/in/ranjith-krishnamoorthi-541510335",
+  "ranjithkrishnamoorthi01@gmail.com  |  github.com/Ranjith9384  |  linkedin.com/in/ranjith-krishnamoorthi-541510335",
   8.4,
   "F1",
   left,

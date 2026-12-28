@@ -12,7 +12,7 @@ export const siteConfig = {
   ],
   location: "Coimbatore, Tamil Nadu, India",
   timezone: "Asia/Kolkata",
-  email: "ranjithkrishnamoorthi@gmail.com",
+  email: "ranjithkrishnamoorthi01@gmail.com",
   github: "https://github.com/Ranjith9384",
   linkedin: "https://www.linkedin.com/in/ranjith-krishnamoorthi-541510335/",
   resumeUrl: "/resume/Ranjith-Krishnamoorthi-Resume.pdf",
